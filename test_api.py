@@ -23,4 +23,16 @@ def test_get_robot_by_id_2():
     robot = response.json()
     assert robot["id"] == 2
     assert robot["name"] == "Vega"
-    assert robot["battery"] == "15"
+    assert robot["battery"] == 15
+
+def test_get_robot_by_id():
+    robots = client.get("/robots").json()
+    for id in range(1, len(robots), +1):
+        assert client.get(f"/robots/{id}").status_code == 200
+        #request_to_robot = client.get(f"robots/{id}")
+        
+
+def test_get_mission_robot():
+    response = client.get("/robots/1000")
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Not found!"

@@ -24,9 +24,9 @@ def get_robot_by_id(robot_id: int):
     for robot in robots:
         if robot["id"] == robot_id:
             return robot
-        raise HTTPException(
-            status_code=404,
-            detail="Not found!"
-        )
+    raise HTTPException(
+        status_code=404,
+        detail="Not found!"
+    )
     
 
