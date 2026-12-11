@@ -36,3 +36,10 @@ def test_get_mission_robot():
     response = client.get("/robots/1000")
     assert response.status_code == 404
     assert response.json()["detail"] == "Not found!"
+
+def test_get_robots_needing_charging():
+    response = client.get('/robots?needs_charging=True')
+    assert response.status_code == 200
+    assert len(response.json()) == 1
+    assert response.json()[0]["name"] == "Vega" # добавил [0] типо чтобы у первого элемента из списка.
+    assert response.json()[0]["battery"] <= 20# добавил [0] типо чтобы у первого элемента из списка.

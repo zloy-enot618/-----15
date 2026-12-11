@@ -1,5 +1,3 @@
-import argparse
-
 from fastapi import FastAPI, HTTPException
 app = FastAPI()
 robots = [
@@ -16,7 +14,13 @@ robots = [
 ]
 
 @app.get("/robots")
-def get_robots():
+def get_robots(needs_charging: bool = False):
+    if needs_charging:
+        return [
+            robot 
+            for robot in robots
+            if robot["battery"] <= 20
+        ]
     return robots
 
 @app.get("/robots/{robot_id}")
