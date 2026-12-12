@@ -27,9 +27,8 @@ def test_get_robot_by_id_2():
 
 def test_get_robot_by_id():
     robots = client.get("/robots").json()
-    for id in range(1, len(robots), +1):
-        assert client.get(f"/robots/{id}").status_code == 200
-        #request_to_robot = client.get(f"robots/{id}")
+    for robot in robots:
+        assert client.get(f"/robots/{robot['id']}").status_code == 200
         
 
 def test_get_mission_robot():
@@ -40,6 +39,7 @@ def test_get_mission_robot():
 def test_get_robots_needing_charging():
     response = client.get('/robots?needs_charging=True')
     assert response.status_code == 200
-    assert len(response.json()) == 1
-    assert response.json()[0]["name"] == "Vega" # добавил [0] типо чтобы у первого элемента из списка.
-    assert response.json()[0]["battery"] <= 20# добавил [0] типо чтобы у первого элемента из списка.
+    robots = response.json()
+    assert len(robots) == 1
+    assert robots[0]["name"] == "Vega" # добавил [0] типо чтобы у первого элемента из списка.
+    assert robots[0]["battery"] <= 20# добавил [0] типо чтобы у первого элемента из списка.
