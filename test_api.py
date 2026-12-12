@@ -28,7 +28,11 @@ def test_get_robot_by_id_2():
 def test_get_robot_by_id():
     robots = client.get("/robots").json()
     for robot in robots:
+<<<<<<< HEAD
         assert client.get(f"/robots/{robot['id']}").status_code == 200
+=======
+        assert client.get(f"robots/{robot['id']}").status_code == 200
+>>>>>>> 5b7cedb23bd3cbb71a9a34f46f172f6270202abd
         
 
 def test_get_mission_robot():
